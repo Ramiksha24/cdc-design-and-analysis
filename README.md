@@ -1,114 +1,182 @@
-Clock Domain Crossing (CDC)
-From Failure to Fix | Metastability Analysis
+# Clock Domain Crossing (CDC): From Failure to Fix
 
-Clock Domain Crossing (CDC) is a critical challenge in digital design. Improper handling can lead to metastability, resulting in unpredictable and unreliable system behavior.
+> Demonstrating unsafe vs safe clock domain crossing and metastability mitigation using double-flop synchronization.
 
-This project demonstrates:
+---
 
-❌ Unsafe CDC (direct signal crossing)
+## Overview
 
-✅ Safe CDC (double-flop synchronization)
+This project explores **Clock Domain Crossing (CDC)** challenges in digital design and demonstrates both **incorrect (unsafe)** and **correct (safe)** approaches.
 
-📊 Waveform-based validation and analysis
+It includes:
+- ❌ Unsafe CDC (direct signal crossing)
+- ✅ Safe CDC (double flip-flop synchronizer)
+- 📊 Waveform-based validation
+- 🧠 RTL + schematic-level understanding
 
-Why This Matters
+---
 
-In real hardware systems:
+## Motivation
 
-Multiple clock domains operate asynchronously
+Modern digital systems rarely run on a single clock.
 
-Signals do not align automatically
+Different modules operate on **asynchronous clock domains**, and improper signal transfer leads to:
+- Metastability ⚠️
+- Data corruption
+- Unpredictable silicon behavior
 
-Direct sampling leads to metastability and data corruption
+This project answers a simple but deadly question:
 
-This project shows how improper CDC design fails — and how proper synchronization fixes it.
+> *What actually goes wrong in CDC… and how do we fix it properly?*
 
-📂 Repository Structure
-cdc-design-and-analysis/
-│
-├── rtl/
-│   ├── CDC_design.v
-│   ├── clock_divider.v
-│   ├── good_cdc.v
-│
-├── testbench/
-│   └── (testbench files)
-│
-├── docs/
-│   ├── bad_cdc.png
-│   ├── good_cdc.png
-│   ├── cdc_bad.png
-│   ├── cdc_good.png
-│   ├── schematic_bad_cdc.png
-│   ├── STA_CDC_Technical_Presentation.pdf
-│
-└── .gitignore
-Bad CDC — Unsynchronized Crossing
-Problem
+---
 
-A signal from one clock domain is directly sampled in another domain without synchronization.
+## Tech Stack
 
-Consequences
+- **Language:** Verilog HDL  
+- **Tools:** Xilinx Vivado  
+- **Simulation:** Testbench + waveform analysis  
+- **Concepts:** CDC, Metastability, Synchronizers  
 
-Metastability
+---
 
-Glitches
+## Design Details
 
-Unpredictable output behavior
+### Architecture
 
-Waveform
+The design consists of:
 
-✅ Good CDC — Double Flop Synchronizer
-Solution
+- `clock_divider.v`  
+  → Generates slower clock domain (clk_50) from fast clock (clk_200)
 
-A two-stage flip-flop synchronizer is used to safely transfer signals across clock domains.
+- `CDC_design.v`  
+  → Demonstrates unsafe CDC (direct crossing)
 
-Why It Works
+- `good_cdc.v`  
+  → Implements safe CDC using double flip-flop synchronizer
 
-The first flip-flop may enter metastability
+- `testbench/`  
+  → Stimulates design and verifies behavior
 
-The second flip-flop allows time for resolution
+---
 
-Output becomes stable and reliable
+### Key Concepts Used
 
-Waveform
+- Clock Domain Crossing (CDC)
+- Metastability
+- Double Flip-Flop Synchronizer
+- Asynchronous clock interaction
 
-Key Insight
+---
 
-The first flip-flop absorbs metastability.
-The second flip-flop protects the system.
+## ⚙️ Implementation
 
-Design Components
+###  Unsafe CDC (Bad Design)
 
-CDC_design.v → Top-level CDC implementation
+- Direct transfer of signal from fast clock domain → slow clock domain  
+- No synchronization  
+- Output becomes unstable and unreliable  
 
-clock_divider.v → Generates multiple clock domains
+📉 Result: **Metastability risk**
 
-good_cdc.v → Double-flop synchronizer logic
+---
 
-Tools Used
+### ✅ Safe CDC (Good Design)
 
-Verilog (RTL Design)
+- Two flip-flops in destination clock domain  
+- First FF may go metastable  
+- Second FF stabilizes output  
 
-Xilinx Vivado (Simulation & Analysis)
+📈 Result: **Reliable and predictable behavior**
 
-Learning Outcomes
+---
 
-Understanding metastability and CDC risks
+## 📊 Simulation Results
 
-Implementing safe synchronization techniques
+### 🔸 Unsafe CDC Waveform
 
-Debugging using waveforms and timing behavior
 
-Comparing incorrect vs correct hardware design
 
-Takeaway
+![waveform](docs/cdc_bad.png)
 
-In hardware, signals don’t wait for permission — they cross domains recklessly.
-Good design ensures they arrive safely.
 
-👩‍💻 Author
+- Output is inconsistent  
+- Glitches observed  
+- Timing violations possible  
 
-Ramiksha C Shetty
-Electronics & Communication Engineering
-RTL Design | FPGA | VLSI Enthusiast
+---
+
+### 🔸 Safe CDC Waveform
+
+
+![waveform](docs/cdc_good.png)
+
+- Stable output  
+- No glitches  
+- Proper synchronization achieved  
+
+
+---
+
+## How to Run
+
+1. Open project in **Vivado**
+2. Add RTL files from `/rtl`
+3. Add testbench files
+4. Run simulation
+5. Observe waveform differences between:
+   - Unsafe CDC
+   - Safe CDC
+
+---
+
+## Challenges Faced
+
+- Understanding real metastability behavior (not just theory)
+- Debugging asynchronous signal issues
+- Aligning simulation observations with hardware reality
+
+---
+
+## Future Improvements
+
+- Implement **FIFO-based CDC**
+- Add **handshake synchronization**
+- Perform **Static Timing Analysis (STA) for CDC paths**
+- Deploy on FPGA for real hardware validation
+
+---
+
+##  Documentation
+
+Detailed explanation available in:
+
+📄 `docs/STA_CDC_Technical_Presentation.pdf`
+
+Includes:
+- CDC theory
+- STA considerations
+- Design comparison
+- Practical insights
+
+---
+
+## Contributing
+
+Feel free to fork, improve, and experiment with advanced CDC techniques.
+
+---
+
+##  License
+
+Open-source project (MIT License)
+
+---
+
+## Acknowledgements
+
+- Digital Design fundamentals  
+- FPGA documentation  
+- Practical RTL debugging experience  
+
+---
