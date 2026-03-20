@@ -1,0 +1,27 @@
+# Vivado junk
+*.jou
+*.log
+*.str
+
+# Vivado folders
+CDC.cache/
+CDC.hw/
+CDC.runs/
+CDC.sim/
+CDC.ip_user_files/
+CDC.ioplanning/
+
+# General Vivado
+*.cache/
+*.hw/
+*.runs/
+*.sim/
+*.ip_user_files/
+
+# Project files
+*.xpr
+*.srcs/
+
+# OS junk
+.DS_Store
+Thumbs.db
